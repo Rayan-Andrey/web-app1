@@ -1,0 +1,64 @@
+{% include 'header.html' %}
+  <main class="flex-grow-1">
+    <header class="bg-primary text-white py-4 mb-3">
+      <div class="container-fluid px-5">
+        <h1 class="fw-bold text-start mb-2">
+          Libros
+        </h1>
+        <p class="lead text-start mb-0 fs-6">
+         Es son libros que necesito leer
+        </p>
+      </div>
+    </header>
+    <!-- Breadcrumb -->
+    <div class="container-fluid px-5 mb-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Menú 1</li>
+        </ol>
+      </nav>
+    </div>
+    <div class="container-fluid px-5 pb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Título</h2>
+      </div>
+    </div>
+    <div class="container-fluid px-5 pb-5 ">
+        <div class="table-responsive">
+          <table class="table table-bordered align-midddle">
+            <thead class="table-dark">
+              <tr>
+                <th>
+                    Name
+                </th>
+                <th>
+                    Genre
+                </th>
+				<th>
+                    Autor
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+          {% if books %}
+            {% for a in books %}
+              <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.genre }}</td>
+				<td>{{ a.autor }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="3">No hay registros de libros</td>
+            </tr>
+          {% endif %}
+            </tbody>
+          </table>
+        </div>
+    </div>
+
+  </main>
+{% include 'footer.html' %}
