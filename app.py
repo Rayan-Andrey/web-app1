@@ -21,12 +21,12 @@ def books():
     return render_template('books.html', books=Book.get_list())
     
 
-@app.route('/palindrome', method)
+@app.route('/palindrome', methods =['GET','POST'])
 def palindrome():
     if request.method == 'POST':
         input_phrase = request.form.get('input_phrase','')
          
-        p = Palindrome()
+        p = Palindrome(input_phrase)
         result = p.is_palindrome()
         return render_template("result.html", result = result)
 
